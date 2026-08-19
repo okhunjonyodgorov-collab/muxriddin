@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To'y taklifnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold: #c9a15a;
+    --gold-soft: #e3c893;
+    --gold-dark: #a8823f;
+    --blush: #f3d9d1;
+    --blush-deep: #dd9f92;
+    --ink: #3a2c24;
+    --ink-2: #55443a;
+    --cream: #fffaf3;
+    --cream-2: #fbf0e4;
+    --gray-bg: #fdf5ef;
+    --paper: #ffffff;
+    --text-soft: #9a8577;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Cormorant Garamond', serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden; height:100vh;}
+
+  .section{
+    position:relative;
+    width:100%;
+    padding:90px 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    letter-spacing:5px;
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow .l{width:34px;height:1px;background:var(--gold);opacity:0.7;}
+
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin:22px auto;
+    max-width:220px;
+  }
+  .divider .line{flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .divider .heart{color:var(--gold); font-size:16px;}
+
+  .editable{
+    outline:1px dashed rgba(200,164,92,0.45);
+    outline-offset:4px;
+    border-radius:2px;
+    cursor:text;
+  }
+  .editable:focus{outline-color:#e2694a;}
+
+  /* ---------- lang switcher + top controls ---------- */
+  .top-controls{
+    position:fixed;
+    top:22px;
+    left:0;
+    right:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 22px;
+    pointer-events:none;
+  }
+  .lang-switch{
+    display:flex;
+    gap:8px;
+    pointer-events:auto;
+  }
+  .lang-btn{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:1px solid rgba(201,161,90,0.35);
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(6px);
+    color:var(--ink);
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(180,140,90,0.12);
+    transition:all 0.25s ease;
+  }
+  .lang-btn.active{
+    background:var(--gold);
+    color:#fff;
+    border-color:var(--gold);
+  }
+  .lang-btn:hover{border-color:var(--gold);}
+
+  .fx-btn{
+    width:42px;height:42px;
+    border-radius:50%;
+    border:1px solid rgba(201,161,90,0.35);
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(6px);
+    color:var(--gold-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    pointer-events:auto;
+    box-shadow:0 4px 14px rgba(180,140,90,0.12);
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .fx-btn:hover{border-color:var(--gold);}
+  .fx-btn.spin svg{animation:spin-slow 6s linear infinite;}
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+
+  /* ---------- side progress dots ---------- */
+  .progress-dots{
+    position:fixed;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .progress-dots span{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:rgba(201,161,90,0.3);
+    cursor:pointer;
+    transition:all 0.35s ease;
+  }
+  .progress-dots span.active{
+    background:var(--gold);
+    box-shadow:0 0 8px rgba(200,164,92,0.7);
+    transform:scale(1.4);
+  }
+  @media (max-width:680px){ .progress-dots{display:none;} }
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100vh;
+    padding:60px 24px;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(221,159,146,0.28), transparent 50%),
+      radial-gradient(circle at 85% 85%, rgba(201,161,90,0.22), transparent 50%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    overflow:hidden;
+  }
+  .arches{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    opacity:0.22;
+    pointer-events:none;
+  }
+  .arches svg{height:78vh; max-width:100%;}
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:480px;
+    width:100%;
+    background:var(--paper);
+    border-radius:32px;
+    padding:56px 38px 46px;
+    box-shadow:0 30px 70px rgba(170,120,90,0.18), 0 6px 18px rgba(170,120,90,0.10);
+  }
+
+  .hero .names{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(38px, 7.5vw, 60px);
+    color:var(--blush-deep);
+    margin:0 0 6px;
+    line-height:1.2;
+  }
+  .hero .date{
+    font-family:'Cinzel', serif;
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold-dark);
+    margin:14px 0 26px;
+  }
+  .ayah{
+    font-size:24px;
+    color:var(--gold-dark);
+    margin:0 0 10px;
+    direction:rtl;
+    line-height:1.9;
+  }
+  .ayah-tr{
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink-2);
+    margin:0 0 4px;
+  }
+  .ayah-src{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+  }
+
+  .heart-ico{
+    margin:22px auto 30px;
+    color:var(--gold);
+  }
+
+  .unlock-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:16px;
+    padding:8px 8px 8px 24px;
+    border-radius:40px;
+    border:none;
+    background:linear-gradient(120deg, var(--blush-deep), var(--gold));
+    color:#fff;
+    font-family:'Cinzel', serif;
+    letter-spacing:3px;
+    font-size:13px;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(221,159,146,0.4);
+    transition:all 0.3s ease;
+  }
+  .unlock-btn:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(221,159,146,0.5);}
+  .unlock-btn .circle{
+    width:34px;height:34px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blush-deep);
+    transition:transform 0.3s ease;
+  }
+  .unlock-btn:hover .circle{transform:translateX(4px);}
+  .unlock-btn.opened .lock-icon{display:none;}
+  .unlock-btn.opened .arrow-icon{display:flex;}
+  .unlock-btn .arrow-icon{display:none;}
+
+  .scroll-hint{
+    margin-top:30px;
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    opacity:0;
+    transition:opacity 0.6s ease;
+  }
+  body:not(.locked) .scroll-hint{opacity:1;}
+
+  /* content gating before unlock */
+  .gated{
+    transition:opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease;
+  }
+  body.locked .gated{
+    opacity:0;
+    filter:blur(6px);
+    transform:translateY(30px);
+    pointer-events:none;
+  }
+
+  /* ================= COUNTDOWN ================= */
+  .countdown-section{
+    background:linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    color:var(--ink);
+    padding-top:100px;
+  }
+  .countdown-section .eyebrow{color:var(--gold-dark);}
+  .countdown-section .eyebrow .l{background:var(--gold-dark);}
+  .big-date{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(46px, 9vw, 78px);
+    letter-spacing:14px;
+    color:var(--ink);
+    margin:0;
+  }
+  .countdown-label{
+    font-family:'Cinzel', serif;
+    font-size:12px;
+    letter-spacing:4px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    margin:26px 0 20px;
+  }
+  .countdown-boxes{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:44px;
+  }
+  .cbox{
+    background:#fff;
+    border-radius:10px;
+    min-width:78px;
+    padding:16px 10px;
+    box-shadow:0 8px 24px rgba(139,110,50,0.12);
+  }
+  .cbox .num{
+    font-size:30px;
+    color:var(--gold-dark);
+    font-weight:600;
+  }
+  .cbox .lbl{
+    font-family:'Cinzel', serif;
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  .calendar{
+    background:#fff;
+    border-radius:16px;
+    padding:26px 22px 30px;
+    max-width:360px;
+    width:100%;
+    box-shadow:0 14px 40px rgba(139,110,50,0.14);
+  }
+  .calendar .month{
+    font-family:'Cinzel', serif;
+    font-size:13px;
+    letter-spacing:3px;
+    color:var(--ink);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:6px;
+    font-size:14px;
+  }
+  .cal-grid .wd{
+    color:var(--gold-dark);
+    font-size:11px;
+    letter-spacing:1px;
+    padding-bottom:6px;
+  }
+  .cal-grid .day{
+    padding:6px 0;
+    border-radius:50%;
+    color:#3a3226;
+  }
+  .cal-grid .day.blank{visibility:hidden;}
+  .cal-grid .day.highlight{
+    border:1px solid var(--gold);
+    color:var(--gold-dark);
+    font-weight:600;
+  }
+
+  /* ================= TIMELINE ================= */
+  .timing-section{
+    background:var(--gray-bg);
+    color:var(--ink);
+  }
+  .timing-section .eyebrow{color:var(--gold-dark);}
+  .timing-section .eyebrow .l{background:var(--gold-dark);}
+  .timeline{
+    max-width:420px;
+    width:100%;
+    text-align:left;
+    margin-top:20px;
+  }
+  .t-item{
+    display:flex;
+    gap:22px;
+    opacity:0;
+    transform:translateX(-16px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .t-item.in-view{opacity:1; transform:translateX(0);}
+  .t-item .icon-col{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .t-item .icon-wrap{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-dark);
+    box-shadow:0 6px 16px rgba(139,110,50,0.15);
+    flex-shrink:0;
+  }
+  .t-item .connector{
+    width:1px;
+    flex:1;
+    background:rgba(168,130,63,0.3);
+    margin:6px 0;
+  }
+  .t-item:last-child .connector{display:none;}
+  .t-item .t-body{padding-bottom:34px;}
+  .t-item .t-time{
+    font-size:20px;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .t-item .t-label{
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+
+  /* ================= LOCATION ================= */
+  .location-section{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(221,159,146,0.14), transparent 55%),
+      linear-gradient(180deg, var(--cream-2) 0%, var(--cream) 100%);
+  }
+  .loc-photos{
+    display:flex;
+    gap:14px;
+    max-width:560px;
+    width:100%;
+    margin:10px 0 30px;
+  }
+  .loc-photo{
+    flex:1;
+    aspect-ratio:4/5;
+    border-radius:18px;
+    border:1px solid rgba(201,161,90,0.3);
+    background:linear-gradient(160deg, #fbeee7, #f6e2d6);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    color:var(--text-soft);
+    font-size:12px;
+    letter-spacing:1px;
+    text-align:center;
+    padding:14px;
+    box-shadow:0 14px 32px rgba(180,140,90,0.12);
+  }
+  .venue-name{
+    font-family:'Great Vibes', cursive;
+    font-size:40px;
+    color:var(--blush-deep);
+    margin:6px 0 12px;
+  }
+  .venue-addr{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--ink-2);
+    font-size:16px;
+    margin-bottom:30px;
+  }
+  .gold-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 26px;
+    border-radius:30px;
+    border:1px solid rgba(201,161,90,0.55);
+    color:var(--gold-dark);
+    font-family:'Cinzel', serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-decoration:none;
+    background:#fff;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(180,140,90,0.10);
+    transition:all 0.3s ease;
+  }
+  .gold-btn:hover{background:var(--blush); border-color:var(--gold); color:var(--ink);}
+
+  .map-card{
+    margin-top:60px;
+    max-width:760px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:0;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid rgba(201,161,90,0.3);
+    box-shadow:0 20px 50px rgba(180,140,90,0.14);
+  }
+  .map-card iframe{width:100%; height:100%; min-height:280px; border:0; display:block;}
+  .map-side{
+    background:#fff;
+    padding:28px 24px;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:14px;
+  }
+  .map-side .venue-name{font-size:30px; margin:0;}
+  .map-side .venue-addr{margin:0;}
+  .map-side .btn-stack{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  @media (max-width:640px){ .map-card{grid-template-columns:1fr;} .loc-photos{flex-direction:column;} }
+
+  /* ================= CLOSING ================= */
+  .closing-section{
+    min-height:70vh;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(221,159,146,0.30), transparent 60%),
+      radial-gradient(circle at 20% 90%, rgba(201,161,90,0.18), transparent 55%),
+      linear-gradient(180deg, var(--cream) 0%, var(--blush) 140%);
+  }
+  .closing-eyebrow{
+    font-family:'Cinzel', serif;
+    letter-spacing:5px;
+    font-size:12px;
+    color:var(--gold-dark);
+    text-transform:uppercase;
+  }
+  .closing-script{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(34px, 7vw, 54px);
+    color:var(--blush-deep);
+    margin:16px 0 6px;
+  }
+  .closing-line{
+    font-size:16px;
+    letter-spacing:2px;
+    color:var(--ink-2);
+    text-transform:uppercase;
+  }
+
+  .footer-note{
+    margin-top:50px;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--text-soft);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:480px){
+    .section{padding:70px 18px;}
+    .ayah{font-size:22px;}
+  }
+</style>
+</head>
+<body class="locked">
+
+  <div class="top-controls">
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <div style="display:flex; gap:8px; pointer-events:auto;">
+      <button class="fx-btn" id="musicToggle" aria-label="Musiqani yoqish" title="Musiqa: Sevara Nazarxon — Meni sev">
+        <svg class="ico-note" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.4"/></svg>
+        <svg class="ico-pause" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+      </button>
+      <button class="fx-btn" id="fxToggle" aria-label="Fon effektini almashtirish" title="Fon effekti">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <iframe id="ytPlayer" title="Fon musiqasi" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; border:0;" allow="autoplay"></iframe>
+
+  <div class="progress-dots" id="progressDots">
+    <span data-target="hero" class="active"></span>
+    <span data-target="countdown"></span>
+    <span data-target="timing"></span>
+    <span data-target="location"></span>
+    <span data-target="closing"></span>
+  </div>
+
+  <!-- ================= HERO / LOCK ================= -->
+  <section class="section hero" id="hero">
+    <div class="arches">
+      <svg viewBox="0 0 700 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 500V220C40 150 90 100 160 100C230 100 280 150 280 220V500" stroke="#c8a45c" stroke-width="1.2"/>
+        <path d="M240 500V180C240 90 300 30 390 30C480 30 540 90 540 180V500" stroke="#c8a45c" stroke-width="1.2"/>
+        <path d="M460 500V220C460 150 510 100 580 100C650 100 700 150 700 220V500" stroke="#c8a45c" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow" style="justify-content:center;"><span class="l"></span><span data-i18n="heroEyebrow">SIZ TAKLIF OLGANSIZ</span><span class="l"></span></p>
+
+      <h1 class="names">
+        <span class="editable" contenteditable="true">Dildora</span> va <span class="editable" contenteditable="true">Muxriddin</span>
+      </h1>
+
+      <p class="date"><span class="editable" contenteditable="true">12</span> • <span class="editable" contenteditable="true">09</span> • <span class="editable" contenteditable="true">2026</span></p>
+
+      <div class="divider"><span class="line"></span><span class="heart">♥</span><span class="line"></span></div>
+
+      <p class="ayah">وَأَلَّفَ بَيْنَ قُلُوبِهِمْ</p>
+      <p class="ayah-tr">«U ularning qalblarini birlashtirdi»</p>
+      <p class="ayah-src">Anfol surasi, 63-oyat</p>
+
+      <button class="unlock-btn" id="unlockBtn">
+        <span data-i18n="unlock">OCHISH</span>
+        <span class="circle">
+          <svg class="lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 11V8a6 6 0 0112 0v3M5 11h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#1c1712" stroke-width="1.6"/></svg>
+          <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#1c1712" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+
+      <p class="scroll-hint">pastga aylantiring</p>
+    </div>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <section class="section countdown-section gated" id="countdown">
+    <p class="eyebrow"><span class="l"></span><span data-i18n="dateLabel">SANA</span><span class="l"></span></p>
+    <p class="big-date">
+      <span class="editable" contenteditable="true">12</span>&nbsp;&nbsp;<span class="editable" contenteditable="true">09</span>&nbsp;&nbsp;<span class="editable" contenteditable="true">2026</span>
+    </p>
+    <div class="divider"><span class="line"></span><span class="heart">♥</span><span class="line"></span></div>
+
+    <p class="countdown-label" data-i18n="countdownLabel">TO'YGA QOLDI</p>
+    <div class="countdown-boxes">
+      <div class="cbox"><div class="num" id="cd-days">--</div><div class="lbl" data-i18n="lblDays">KUN</div></div>
+      <div class="cbox"><div class="num" id="cd-hours">--</div><div class="lbl" data-i18n="lblHours">SOAT</div></div>
+      <div class="cbox"><div class="num" id="cd-mins">--</div><div class="lbl" data-i18n="lblMins">DAQIQA</div></div>
+      <div class="cbox"><div class="num" id="cd-secs">--</div><div class="lbl" data-i18n="lblSecs">SONIYA</div></div>
+    </div>
+
+    <div class="calendar">
+      <div class="month" id="calMonth">SENTYABR 2026</div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= TIMING ================= -->
+  <section class="section timing-section gated" id="timing">
+    <p class="eyebrow"><span class="l"></span><span data-i18n="timingLabel">TADBIR TARTIBI</span><span class="l"></span></p>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="icon-col">
+          <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h14l-7 8v6M9 21h6M8 4l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="connector"></div>
+        </div>
+        <div class="t-body">
+          <div class="t-time editable" contenteditable="true">18:00</div>
+          <div class="t-label" data-i18n="t1">MEHMONLAR YIG'ILISHI</div>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="icon-col">
+          <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="14" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="14" r="4.2" stroke="currentColor" stroke-width="1.4"/></svg></div>
+          <div class="connector"></div>
+        </div>
+        <div class="t-body">
+          <div class="t-time editable" contenteditable="true">19:00</div>
+          <div class="t-label" data-i18n="t2">NIKOH MAROSIMI</div>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="icon-col">
+          <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 13a9 9 0 0118 0H3z" stroke="currentColor" stroke-width="1.4"/><path d="M2 13h20M12 4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="connector"></div>
+        </div>
+        <div class="t-body">
+          <div class="t-time editable" contenteditable="true">20:00</div>
+          <div class="t-label" data-i18n="t3">ZIYOFAT</div>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="icon-col">
+          <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M4.5 6.5l2.8 2.8M19.5 6.5l-2.8 2.8M2 14h4M18 14h4M12 14v8M8 22h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="t-body">
+          <div class="t-time editable" contenteditable="true">23:00</div>
+          <div class="t-label" data-i18n="t4">MAROSIM YAKUNI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section class="section location-section gated" id="location">
+    <p class="eyebrow"><span class="l"></span><span data-i18n="locationLabel">MANZIL</span><span class="l"></span></p>
+
+    <div class="loc-photos">
+      <div class="loc-photo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>To'yxona surati<br>(shu yerga qo'shiladi)</span>
+      </div>
+      <div class="loc-photo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Zal surati<br>(shu yerga qo'shiladi)</span>
+      </div>
+    </div>
+
+    <div class="venue-name editable" contenteditable="true">Tojimahal to'yxonasi</div>
+    <div class="venue-addr">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z" stroke="var(--gold)" stroke-width="1.4"/><circle cx="12" cy="9.5" r="2.2" stroke="var(--gold)" stroke-width="1.4"/></svg>
+      <span class="editable" contenteditable="true">Mo'ljal: 6-kichik nohiya, Olimpia</span>
+    </div>
+    <a class="gold-btn" href="https://www.google.com/maps?q=39.742340,64.431664" target="_blank" rel="noopener" data-i18n="openMap">XARITADA OCHISH →</a>
+
+    <div class="map-card">
+      <iframe src="https://www.google.com/maps?q=39.742340,64.431664&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-side">
+        <div class="venue-name editable" contenteditable="true">Tojimahal to'yxonasi</div>
+        <div class="venue-addr"><span class="editable" contenteditable="true">Mo'ljal: 6-kichik nohiya, Olimpia</span></div>
+        <div class="btn-stack">
+          <a class="gold-btn" href="https://www.google.com/maps/dir/?api=1&destination=39.742340,64.431664" target="_blank" rel="noopener" data-i18n="routeGoogle">YO'NALISH GOOGLE</a>
+          <a class="gold-btn" href="https://yandex.com/maps/?rtext=~39.742340,64.431664&rtt=auto" target="_blank" rel="noopener" data-i18n="routeYandex">YO'NALISH YANDEX</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="section closing-section gated" id="closing">
+    <p class="closing-eyebrow" data-i18n="closingEyebrow">TASHRIFINGIZ</p>
+    <p class="closing-script" data-i18n="closingScript">Biz uchun eng qadrli sovg'a</p>
+    <p class="closing-line" data-i18n="closingLine">SIZSIZ BAYRAMIMIZ TO'LIQ BO'LMAYDI!</p>
+    <div class="heart-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-5.2-8-11a5 5 0 019-3 5 5 0 019 3c0 5.8-8 11-8 11z" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    <p class="footer-note" data-i18n="footer">HURMAT BILAN, OILA A'ZOLARI</p>
+  </section>
+
+<script>
+(function(){
+  /* ---------------- i18n ---------------- */
+  var dict = {
+    uz:{ heroEyebrow:"SIZ TAKLIF OLGANSIZ", unlock:"OCHISH", dateLabel:"SANA", countdownLabel:"TO'YGA QOLDI",
+      lblDays:"KUN", lblHours:"SOAT", lblMins:"DAQIQA", lblSecs:"SONIYA",
+      timingLabel:"TADBIR TARTIBI", t1:"MEHMONLAR YIG'ILISHI", t2:"NIKOH MAROSIMI", t3:"ZIYOFAT", t4:"MAROSIM YAKUNI",
+      locationLabel:"MANZIL", openMap:"XARITADA OCHISH →", routeGoogle:"YO'NALISH GOOGLE", routeYandex:"YO'NALISH YANDEX",
+      closingEyebrow:"TASHRIFINGIZ", closingScript:"Biz uchun eng qadrli sovg'a", closingLine:"SIZSIZ BAYRAMIMIZ TO'LIQ BO'LMAYDI!",
+      footer:"HURMAT BILAN, OILA A'ZOLARI", months:["YANVAR","FEVRAL","MART","APREL","MAY","IYUN","IYUL","AVGUST","SENTYABR","OKTABR","NOYABR","DEKABR"],
+      weekdays:["DU","SE","CHO","PA","JU","SHA","YAK"] },
+    ru:{ heroEyebrow:"ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ", unlock:"РАЗБЛОКИРОВАТЬ", dateLabel:"ДАТА", countdownLabel:"ДО СВАДЬБЫ ОСТАЛОСЬ",
+      lblDays:"ДНИ", lblHours:"ЧАСЫ", lblMins:"МИНУТЫ", lblSecs:"СЕКУНДЫ",
+      timingLabel:"ТАЙМИНГ", t1:"СБОР ГОСТЕЙ", t2:"ЦЕРЕМОНИЯ", t3:"БАНКЕТ", t4:"ЗАВЕРШЕНИЕ",
+      locationLabel:"МЕСТО ПРОВЕДЕНИЯ", openMap:"ОТКРЫТЬ НА КАРТЕ →", routeGoogle:"МАРШРУТ GOOGLE", routeYandex:"МАРШРУТ YANDEX",
+      closingEyebrow:"ВАШЕ ПРИСУТСТВИЕ", closingScript:"Самый важный подарок для нас", closingLine:"БЕЗ ВАС ПРАЗДНИК НЕ БУДЕТ ПОЛНЫМ!",
+      footer:"С УВАЖЕНИЕМ, СЕМЬЯ", months:["ЯНВАРЬ","ФЕВРАЛЬ","МАРТ","АПРЕЛЬ","МАЙ","ИЮНЬ","ИЮЛЬ","АВГУСТ","СЕНТЯБРЬ","ОКТЯБРЬ","НОЯБРЬ","ДЕКАБРЬ"],
+      weekdays:["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"] },
+    en:{ heroEyebrow:"YOU ARE INVITED", unlock:"UNLOCK", dateLabel:"DATE", countdownLabel:"COUNTDOWN TO THE WEDDING",
+      lblDays:"DAYS", lblHours:"HOURS", lblMins:"MINUTES", lblSecs:"SECONDS",
+      timingLabel:"TIMELINE", t1:"GUESTS ARRIVAL", t2:"CEREMONY", t3:"BANQUET", t4:"CLOSING",
+      locationLabel:"VENUE", openMap:"OPEN ON MAP →", routeGoogle:"ROUTE GOOGLE", routeYandex:"ROUTE YANDEX",
+      closingEyebrow:"YOUR PRESENCE", closingScript:"Is the most precious gift to us", closingLine:"THE CELEBRATION WON'T BE COMPLETE WITHOUT YOU!",
+      footer:"WITH LOVE, THE FAMILY", months:["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"],
+      weekdays:["MO","TU","WE","TH","FR","SA","SU"] }
+  };
+
+  var currentLang = 'uz';
+
+  function applyLang(lang){
+    currentLang = lang;
+    var d = dict[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (d[key] !== undefined) el.textContent = d[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    renderCalendar();
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang')); });
+  });
+
+  /* ---------------- countdown ---------------- */
+  var targetDate = new Date('2026-09-12T19:00:00+05:00');
+
+  function updateCountdown(){
+    var now = new Date();
+    var diff = targetDate - now;
+    if (diff < 0) diff = 0;
+    var days = Math.floor(diff / (1000*60*60*24));
+    var hours = Math.floor((diff / (1000*60*60)) % 24);
+    var mins = Math.floor((diff / (1000*60)) % 60);
+    var secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------------- calendar ---------------- */
+  function renderCalendar(){
+    var y = targetDate.getFullYear();
+    var m = targetDate.getMonth();
+    var d = dict[currentLang];
+    document.getElementById('calMonth').textContent = d.months[m] + ' ' + y;
+
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    d.weekdays.forEach(function(w){
+      var el = document.createElement('div');
+      el.className = 'wd';
+      el.textContent = w;
+      grid.appendChild(el);
+    });
+
+    var firstDay = new Date(y, m, 1);
+    var startOffset = (firstDay.getDay() + 6) % 7; // Monday-first
+    var daysInMonth = new Date(y, m+1, 0).getDate();
+
+    for (var i=0; i<startOffset; i++){
+      var b = document.createElement('div');
+      b.className = 'day blank';
+      grid.appendChild(b);
+    }
+    for (var day=1; day<=daysInMonth; day++){
+      var cell = document.createElement('div');
+      cell.className = 'day' + (day === targetDate.getDate() ? ' highlight' : '');
+      cell.textContent = day;
+      grid.appendChild(cell);
+    }
+  }
+  renderCalendar();
+
+  /* ---------------- unlock interaction ---------------- */
+  var unlockBtn = document.getElementById('unlockBtn');
+  unlockBtn.addEventListener('click', function(){
+    document.body.classList.remove('locked');
+    unlockBtn.classList.add('opened');
+    setTimeout(function(){
+      document.getElementById('countdown').scrollIntoView({behavior:'smooth'});
+    }, 350);
+  });
+
+  /* ---------------- scroll reveal for timeline ---------------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, {threshold:0.3});
+  document.querySelectorAll('.t-item').forEach(function(el){ io.observe(el); });
+
+  /* ---------------- progress dots ---------------- */
+  var dots = document.querySelectorAll('.progress-dots span');
+  var sections = ['hero','countdown','timing','location','closing'].map(function(id){ return document.getElementById(id); });
+  var dotObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        dots.forEach(function(dot){
+          dot.classList.toggle('active', dot.getAttribute('data-target') === entry.target.id);
+        });
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(function(s){ dotObserver.observe(s); });
+  dots.forEach(function(dot){
+    dot.addEventListener('click', function(){
+      var target = document.getElementById(dot.getAttribute('data-target'));
+      if (document.body.classList.contains('locked') && target.id !== 'hero') return;
+      target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* ---------------- background music ---------------- */
+  var YT_VIDEO_ID = '8ttozx_uag8'; // Sevara Nazarxon — Meni sev
+  var musicBtn = document.getElementById('musicToggle');
+  var ytPlayer = document.getElementById('ytPlayer');
+  var musicPlaying = false;
+
+  musicBtn.addEventListener('click', function(){
+    musicPlaying = !musicPlaying;
+    if (musicPlaying){
+      ytPlayer.src = 'https://www.youtube.com/embed/' + YT_VIDEO_ID +
+        '?autoplay=1&loop=1&playlist=' + YT_VIDEO_ID + '&controls=0&modestbranding=1';
+    } else {
+      ytPlayer.src = '';
+    }
+    musicBtn.querySelector('.ico-note').style.display = musicPlaying ? 'none' : 'block';
+    musicBtn.querySelector('.ico-pause').style.display = musicPlaying ? 'block' : 'none';
+    musicBtn.title = musicPlaying ? 'Musiqani to\'xtatish' : 'Musiqani yoqish';
+  });
+
+  /* ---------------- decorative fx toggle ---------------- */
+  document.getElementById('fxToggle').addEventListener('click', function(){
+    this.classList.toggle('spin');
+    document.querySelector('.arches').style.transition = 'opacity 1s ease';
+    document.querySelector('.arches').style.opacity = document.querySelector('.arches').style.opacity === '0.6' ? '0.35' : '0.6';
+  });
+})();
+</script>
+
+</body>
+</html>
