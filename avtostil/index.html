@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Авто Стиль — аксессуары и автокосметика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e3101b;
+    --red-2:#b80710;
+    --black:#0b0b0c;
+    --dark:#161618;
+    --paper:#ededed;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Roboto Condensed',Arial,sans-serif;
+    color:var(--black);
+    background:
+      radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.9),transparent 60%),
+      repeating-linear-gradient(115deg,rgba(0,0,0,.018) 0 2px,transparent 2px 7px),
+      linear-gradient(180deg,#f2f2f2,#e2e2e2);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 18px 40px;position:relative}
+
+  /* checkered flag corner */
+  .flag{
+    position:absolute;top:0;right:0;width:260px;height:120px;pointer-events:none;
+    background:
+      conic-gradient(#111 25%,transparent 0 50%,#111 0 75%,transparent 0) 0 0/28px 28px;
+    -webkit-mask:linear-gradient(200deg,#000 10%,transparent 65%);
+            mask:linear-gradient(200deg,#000 10%,transparent 65%);
+    transform:skewY(-8deg);transform-origin:top right;opacity:.85;
+  }
+
+  /* ---------- page title ---------- */
+  .page-title{position:relative;z-index:1;padding:0 14px 18px}
+  .page-title h1{
+    font-family:'Russo One',sans-serif;font-style:italic;
+    font-size:clamp(26px,4.6vw,44px);letter-spacing:.5px;line-height:1;
+    transform:skewX(-8deg);
+  }
+  .page-title h1 span{color:var(--red)}
+  .page-title p{
+    font-family:'Oswald',sans-serif;font-weight:600;
+    font-size:clamp(12px,2vw,19px);letter-spacing:.55em;text-transform:uppercase;
+    margin-top:6px;transform:skewX(-8deg);color:#222;
+  }
+
+  /* ---------- hero banner ---------- */
+  .hero{
+    position:relative;border-radius:18px;overflow:hidden;
+    background:var(--black);
+    aspect-ratio:964/390;min-height:300px;
+    box-shadow:0 14px 34px rgba(0,0,0,.35);
+  }
+  .hero__photo{
+    position:absolute;top:0;right:0;height:100%;width:50%;
+    background:url(img/hero.jpg) center/cover no-repeat;
+    -webkit-mask:linear-gradient(90deg,transparent 0,#000 22%);
+            mask:linear-gradient(90deg,transparent 0,#000 22%);
+  }
+  .hero__strokes{position:absolute;inset:0;pointer-events:none}
+  .hero__strokes i{position:absolute;display:block;background:var(--red);transform:skewX(-30deg);opacity:.9}
+  .hero__strokes i:nth-child(1){left:-4%;top:0;width:18%;height:10px}
+  .hero__strokes i:nth-child(2){left:40%;top:-10%;width:10px;height:60%;transform:rotate(35deg)}
+  .hero__strokes i:nth-child(3){left:44%;top:-10%;width:22px;height:50%;transform:rotate(35deg);opacity:.6}
+  .hero__strokes i:nth-child(4){left:0;bottom:4%;width:30%;height:5px;opacity:.75}
+  .hero__strokes i:nth-child(5){right:-2%;top:30%;width:40px;height:40%;transform:rotate(25deg);opacity:.55}
+  .hero__checker{
+    position:absolute;left:0;right:0;bottom:0;height:18%;
+    background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/26px 26px;
+    -webkit-mask:linear-gradient(0deg,rgba(0,0,0,.55),transparent);
+            mask:linear-gradient(0deg,rgba(0,0,0,.55),transparent);
+    transform:perspective(300px) rotateX(55deg);transform-origin:bottom;
+  }
+  .hero__content{position:absolute;left:4%;top:9%;z-index:2;width:52%}
+  .logo-word{
+    font-family:'Russo One',sans-serif;font-style:italic;line-height:.86;
+    transform:skewX(-10deg);display:inline-block;
+  }
+  .logo-word .l1{
+    padding-right:.1em;display:flex;align-items:center;gap:10px;
+    font-size:clamp(46px,10.5vw,104px);
+    background:linear-gradient(180deg,#fff 40%,#9a9a9a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(3px 4px 0 rgba(0,0,0,.6));
+  }
+  .logo-word .l2{
+    padding-right:.15em;font-size:clamp(46px,10.5vw,104px);margin-left:6%;
+    background:linear-gradient(180deg,#ff2a2a 30%,#9c0008);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(3px 4px 0 rgba(0,0,0,.6));
+  }
+  .mini-flag{
+    width:.6em;height:.36em;flex:none;transform:translateY(-.15em);
+    background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/.12em .12em;
+  }
+  .hero__slogan{
+    font-family:'Oswald',sans-serif;font-weight:600;color:#fff;text-transform:uppercase;
+    font-size:clamp(13px,2.1vw,21px);line-height:1.15;letter-spacing:.03em;
+    margin:12px 0 0 22%;transform:rotate(-4deg) skewX(-8deg);text-shadow:0 2px 6px #000;
+  }
+  .hero__features{
+    position:absolute;left:4%;bottom:10%;z-index:2;display:flex;gap:clamp(12px,3vw,34px);
+  }
+  .feat{display:flex;align-items:center;gap:8px;color:#fff;font-size:clamp(8px,1.1vw,11px);
+        text-transform:uppercase;line-height:1.2;font-weight:500}
+  .feat svg{width:clamp(20px,3vw,30px);height:clamp(20px,3vw,30px);flex:none}
+
+  /* ---------- logo + menu ---------- */
+  .row-menu{display:grid;grid-template-columns:175px repeat(4,1fr);gap:14px;align-items:center;margin-top:16px}
+  .avatar{
+    width:175px;height:175px;border-radius:50%;overflow:hidden;
+    background:url(img/logo.jpg) center/112% no-repeat #000;
+    border:4px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .menu-btn{
+    position:relative;display:block;height:128px;border-radius:12px;overflow:hidden;
+    background:#000;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .2s;
+  }
+  .menu-btn:hover{transform:translateY(-4px)}
+  .menu-btn .ph{position:absolute;inset:0 0 34% 0;background-size:cover;background-position:center}
+  .menu-btn .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#000)}
+  .menu-btn b{
+    position:absolute;left:0;right:0;bottom:12px;text-align:center;
+    font-family:'Oswald',sans-serif;font-weight:700;font-style:italic;font-size:20px;
+    color:#fff;text-transform:uppercase;letter-spacing:.02em;transform:skewX(-8deg);
+  }
+  .menu-btn b em{color:var(--red);font-style:normal;margin-left:6px;font-size:1.15em}
+
+  /* ---------- category circles ---------- */
+  .cats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:22px;text-align:center}
+  .cat{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cat .c{
+    width:100%;max-width:112px;aspect-ratio:1;border-radius:50%;
+    background-size:118%;background-position:center;
+    border:4px solid #d9d9d9;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 0 0 2px #fff;
+    transition:transform .2s,border-color .2s;
+  }
+  .cat:hover .c{transform:scale(1.06);border-color:var(--red)}
+  .cat span{font-weight:700;font-size:12.5px;text-transform:uppercase;line-height:1.15}
+
+  /* ---------- product cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .card{
+    position:relative;border-radius:14px;overflow:hidden;background:#000;
+    aspect-ratio:310/620;box-shadow:0 12px 26px rgba(0,0,0,.35);display:block;
+  }
+  .card .ph{position:absolute;left:0;right:0;top:0;height:76%;background-size:cover;background-position:center top;transition:transform .5s}
+  .card:hover .ph{transform:scale(1.05)}
+  .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#000 99%)}
+  .card .stripe{position:absolute;left:-10%;top:-2%;width:60%;height:16px;background:var(--red);transform:rotate(-8deg)}
+  .card .info{position:absolute;left:0;right:0;bottom:0;padding:0 7% 18%;color:#fff;z-index:2}
+  .card .info::before{
+    content:"";position:absolute;left:-5%;right:30%;top:-18px;height:8px;background:var(--red);transform:skewX(-35deg)
+  }
+  .card h3{
+    font-family:'Oswald',sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;
+    font-size:clamp(26px,4.2vw,42px);line-height:1;transform:skewX(-8deg) rotate(-3deg);
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h3 em{color:var(--red);font-style:normal;font-size:.9em;letter-spacing:-.15em;transform:scaleX(1.3)}
+  .card p{
+    font-weight:500;text-transform:uppercase;font-size:clamp(10px,1.4vw,14px);letter-spacing:.06em;
+    line-height:1.3;margin:8px 0 0 12%;transform:rotate(-3deg)
+  }
+  .card .checker{
+    position:absolute;left:0;right:0;bottom:0;height:12%;
+    background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/20px 20px;
+    -webkit-mask:linear-gradient(120deg,transparent 30%,rgba(0,0,0,.7));
+            mask:linear-gradient(120deg,transparent 30%,rgba(0,0,0,.7));
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .row-menu{grid-template-columns:repeat(4,1fr)}
+    .avatar{grid-column:1/-1;justify-self:center}
+    .cats{grid-template-columns:repeat(4,1fr);row-gap:18px}
+    .cards{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+    .hero{aspect-ratio:auto;height:340px}
+    .hero__photo{width:62%;opacity:.75}
+  }
+  @media (max-width:520px){
+    .row-menu{grid-template-columns:repeat(2,1fr)}
+    .menu-btn{height:110px}
+    .hero__features{flex-direction:column;gap:6px}
+  }
+
+  /* ---------- cosmetics illustrations ---------- */
+  .hero__products{position:absolute;right:2%;bottom:6%;width:34%;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+  .cat .c.svg{background:radial-gradient(circle at 50% 35%,#3a3a3e,#0d0d0f 70%);display:flex;align-items:center;justify-content:center}
+  .cat .c.svg svg{width:62%;height:62%}
+  .card .ph.blur{filter:blur(3px) brightness(.55);transform:scale(1.08)}
+  .card:hover .ph.blur{transform:scale(1.12)}
+  .card .art{position:absolute;left:6%;right:6%;top:16%;z-index:1;filter:drop-shadow(0 14px 20px rgba(0,0,0,.75));transition:transform .5s}
+  .card:hover .art{transform:translateY(-6px)}
+  .logo-css{background:radial-gradient(circle at 30% 25%,#2a2a2e,#000 70%);position:relative;display:flex;align-items:center;justify-content:center;
+    font-family:'Russo One',sans-serif;font-style:italic;transform:none}
+  .logo-css::before{content:"";position:absolute;left:-10%;top:18%;width:70%;height:14px;background:var(--red);transform:rotate(-35deg);opacity:.8}
+  .logo-css .a,.logo-css .s{position:relative;font-size:96px;line-height:1;transform:skewX(-10deg);filter:drop-shadow(3px 4px 0 rgba(0,0,0,.7))}
+  .logo-css .a{background:linear-gradient(180deg,#fff 40%,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:-12px;margin-top:-26px}
+  .logo-css .s{background:linear-gradient(180deg,#ff2a2a 30%,#9c0008);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:36px;padding-right:6px}
+  .logo-css .mini-flag{position:absolute;right:20%;top:20%;font-size:64px}
+</style>
+</head>
+<body>
+<!-- shared SVG artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBlack" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".35" stop-color="#3b3b3f"/><stop offset=".55" stop-color="#151517"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="gRed" x1="0" x2="1"><stop offset="0" stop-color="#7a0006"/><stop offset=".35" stop-color="#ff2b2b"/><stop offset=".6" stop-color="#d10a14"/><stop offset="1" stop-color="#6a0005"/></linearGradient>
+    <linearGradient id="gSilver" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8e"/><stop offset=".35" stop-color="#fafafa"/><stop offset=".6" stop-color="#c4c4c8"/><stop offset="1" stop-color="#6d6d72"/></linearGradient>
+    <linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+
+    <!-- spray bottle 100x220 -->
+    <symbol id="spray" viewBox="0 0 100 220">
+      <path d="M30 40h38l6 22H24z" fill="url(#gBlack)"/>
+      <path d="M22 18h52l10 12-6 12H30l-8-10z" fill="url(#gRed)"/>
+      <path d="M74 22l22 6-4 8-18-2z" fill="#111"/>
+      <path d="M40 42l-8 34h6z" fill="#222"/>
+      <rect x="14" y="62" width="72" height="156" rx="16" fill="url(#gRed)"/>
+      <rect x="14" y="100" width="72" height="74" fill="url(#gBlack)"/>
+      <text x="50" y="132" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="15" fill="#fff">QUICK</text>
+      <text x="50" y="152" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="15" fill="#fff">DETAIL</text>
+      <rect x="28" y="66" width="8" height="148" rx="4" fill="url(#gShine)" opacity=".6"/>
+    </symbol>
+
+    <!-- shampoo bottle 100x230 -->
+    <symbol id="shampoo" viewBox="0 0 100 230">
+      <rect x="34" y="4" width="32" height="30" rx="4" fill="url(#gRed)"/>
+      <path d="M36 34h28l14 30H22z" fill="url(#gBlack)"/>
+      <rect x="12" y="62" width="76" height="164" rx="14" fill="url(#gBlack)"/>
+      <rect x="12" y="104" width="76" height="70" fill="url(#gRed)"/>
+      <text x="50" y="134" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="14" fill="#fff">CAR</text>
+      <text x="50" y="156" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="14" fill="#fff">SHAMPOO</text>
+      <rect x="24" y="66" width="10" height="156" rx="5" fill="url(#gShine)"/>
+    </symbol>
+
+    <!-- polish can 140x150 -->
+    <symbol id="polish" viewBox="0 0 140 150">
+      <ellipse cx="70" cy="24" rx="64" ry="16" fill="#d10a14"/>
+      <rect x="6" y="24" width="128" height="22" fill="url(#gRed)"/>
+      <ellipse cx="70" cy="24" rx="64" ry="16" fill="url(#gRed)"/>
+      <rect x="6" y="46" width="128" height="88" fill="url(#gSilver)"/>
+      <ellipse cx="70" cy="134" rx="64" ry="14" fill="#6d6d72"/>
+      <rect x="6" y="70" width="128" height="40" fill="url(#gBlack)"/>
+      <text x="70" y="97" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="20" fill="#fff">WAX <tspan fill="#ff2b2b">PRO</tspan></text>
+    </symbol>
+
+    <!-- sponge 140x70 -->
+    <symbol id="sponge" viewBox="0 0 140 70">
+      <rect x="4" y="10" width="132" height="54" rx="18" fill="url(#gRed)"/>
+      <g fill="#8a0008" opacity=".55"><circle cx="30" cy="30" r="4"/><circle cx="52" cy="44" r="3"/><circle cx="78" cy="28" r="4"/><circle cx="104" cy="44" r="3"/><circle cx="118" cy="26" r="3"/><circle cx="40" cy="52" r="2.5"/><circle cx="90" cy="52" r="2.5"/></g>
+      <rect x="14" y="14" width="112" height="8" rx="4" fill="#fff" opacity=".25"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="flag"></div>
+
+  <header class="page-title">
+    <h1>ОФОРМЛЕНИЕ <span>ВК</span>ОНТАКТЕ</h1>
+    <p>для магазина аксессуаров</p>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__photo" style="background-image:url(img/car.jpg);background-position:right center"></div>
+    <div class="hero__strokes"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero__checker"></div>
+    <svg class="hero__products" viewBox="0 0 340 230" aria-hidden="true">
+      <use href="#polish" x="0" y="110" width="120" height="128"/>
+      <use href="#shampoo" x="104" y="0" width="96" height="222"/>
+      <use href="#spray" x="190" y="12" width="92" height="204"/>
+      <use href="#sponge" x="250" y="168" width="96" height="48"/>
+    </svg>
+    <div class="hero__content">
+      <div class="logo-word">
+        <div class="l1">АВТО<span class="mini-flag"></span></div>
+        <div class="l2">СТИЛЬ</div>
+      </div>
+      <p class="hero__slogan">Аксессуары и автокосметика<br>для вашего автомобиля</p>
+    </div>
+    <div class="hero__features">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg>
+        <span>Проверенное<br>качество</span>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
+        <span>Большой<br>выбор</span>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+        <span>Быстрая<br>доставка</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO + MENU -->
+  <section class="row-menu">
+    <div class="avatar logo-css" role="img" aria-label="Логотип Авто Стиль"><span class="a">А</span><span class="s">С</span><i class="mini-flag"></i></div>
+    <a class="menu-btn" href="#catalog"><div class="ph" style="background-image:url(img/menu1.jpg)"></div><b>Каталог<em>›</em></b></a>
+    <a class="menu-btn" href="#sale"><div class="ph" style="background-image:url(img/menu2.jpg)"></div><b>Акции<em>›</em></b></a>
+    <a class="menu-btn" href="#faq"><div class="ph" style="background-image:url(img/menu3.jpg)"></div><b>Вопросы<em>›</em></b></a>
+    <a class="menu-btn" href="#delivery"><div class="ph" style="background-image:url(img/menu4.jpg)"></div><b>Доставка<em>›</em></b></a>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cats" id="catalog">
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/seat.jpg)"></div><span>Чехлы<br>на сиденья</span></a>
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/mat.jpg)"></div><span>Коврики</span></a>
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/camera.jpg)"></div><span>Видео&shy;регистраторы</span></a>
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/bag.jpg)"></div><span>Органайзеры</span></a>
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/chem.jpg)"></div><span>Автохимия</span></a>
+    <a class="cat" href="#"><div class="c svg"><svg viewBox="0 0 140 150"><use href="#polish"/></svg></div><span>Полироли<br>и воски</span></a>
+    <a class="cat" href="#"><div class="c" style="background-image:url(img/towel.jpg)"></div><span>Микрофибра</span></a>
+    <a class="cat" href="#"><div class="c svg"><svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path d="M12 2l5 6h-2.5l4 5h-2.5l4 5H4l4-5H5.5l4-5H7z" fill="url(#gRed)" stroke="#fff" stroke-width=".6"/><rect x="11" y="18" width="2" height="4" fill="#ddd"/><path d="M12 2V0" stroke="#ddd" stroke-width=".6"/></svg></div><span>Арома&shy;тизаторы</span></a>
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards">
+    <a class="card" href="#">
+      <div class="ph" style="background-image:url(img/accessories.jpg)"></div><div class="stripe"></div>
+      <div class="info"><h3>Аксессуары <em>»</em></h3><p>Для комфорта<br>и безопасности</p></div>
+      <div class="checker"></div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph blur" style="background-image:url(img/garage.jpg)"></div><div class="stripe"></div>
+      <svg class="art" viewBox="0 0 300 330" aria-hidden="true">
+        <use href="#shampoo" x="10" y="20" width="110" height="253"/>
+        <use href="#spray" x="160" y="0" width="120" height="264"/>
+        <use href="#polish" x="70" y="170" width="150" height="160"/>
+        <use href="#sponge" x="190" y="250" width="110" height="55"/>
+      </svg>
+      <div class="info"><h3>Косметика <em>»</em></h3><p>Шампуни, полироли,<br>воски и очистители</p></div>
+      <div class="checker"></div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph" style="background-image:url(img/car.jpg);background-position:72% center"></div><div class="stripe"></div>
+      <div class="info"><h3>Детейлинг <em>»</em></h3><p>Уход за кузовом<br>и салоном</p></div>
+      <div class="checker"></div>
+    </a>
+  </section>
+</div>
+</body>
+</html>
